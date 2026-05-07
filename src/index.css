@@ -1,0 +1,163 @@
+@import 'tailwindcss';
+
+/* Brand palette: warm neutrals + deep charcoal — readable, clothing-catalog friendly */
+@theme {
+  --font-display: 'DM Sans', ui-sans-serif, system-ui, sans-serif;
+  --font-body: 'Inter', ui-sans-serif, system-ui, sans-serif;
+  --color-brand-cream: #f7f4ef;
+  --color-brand-charcoal: #1a1a1a;
+  --color-brand-stone: #8c8580;
+  --color-brand-accent: #c45c3e;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: var(--font-body);
+  background: linear-gradient(
+    118deg,
+    #ebe5dc 0%,
+    #f7f4ef 28%,
+    #dce8f5 52%,
+    #f5eadf 78%,
+    #e8e4f8 100%
+  );
+  background-size: 320% 320%;
+  animation: page-bg-shift 14s ease-in-out infinite;
+  color: var(--color-brand-charcoal);
+  transition: background-color 180ms ease, color 180ms ease;
+}
+
+@keyframes page-bg-shift {
+  0%,
+  100% {
+    background-position: 8% 35%;
+  }
+  50% {
+    background-position: 92% 65%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body {
+    animation: none;
+    background-size: auto;
+    background: #f5f5f5;
+  }
+}
+
+html.dark {
+  color-scheme: dark;
+}
+
+html.dark body {
+  animation: none;
+  background: #13151b;
+  background-size: auto;
+  color: #e7e9ee;
+}
+
+/* Global dark-mode overrides for this palette-heavy UI. */
+html.dark [class*='bg-[#f7f4ef]'] {
+  background-color: #141821 !important;
+}
+
+html.dark [class*='bg-white'] {
+  background-color: #1b2230 !important;
+}
+
+html.dark [class*='text-[#1a1a1a]'] {
+  color: #f5f7fb !important;
+}
+
+html.dark [class*='text-[#8c8580]'] {
+  color: #aab2c0 !important;
+}
+
+html.dark [class*='border-[#1a1a1a]'] {
+  border-color: rgba(255, 255, 255, 0.2) !important;
+}
+
+html.dark [class*='bg-[#1a1a1a]'] {
+  background-color: #0d1320 !important;
+}
+
+/* Carousel marquee animation — GPU-friendly horizontal scroll */
+@keyframes marquee-scroll {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  animation: marquee-scroll 9s linear infinite;
+  will-change: transform;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+/* LoomMart mascot — walking-in-place legs */
+@keyframes mascot-bob {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-3px);
+  }
+}
+
+@keyframes mascot-leg-l {
+  0%,
+  100% {
+    transform: rotate(-26deg);
+  }
+  50% {
+    transform: rotate(18deg);
+  }
+}
+
+@keyframes mascot-leg-r {
+  0%,
+  100% {
+    transform: rotate(22deg);
+  }
+  50% {
+    transform: rotate(-20deg);
+  }
+}
+
+.mascot-bob {
+  animation: mascot-bob 0.56s ease-in-out infinite;
+}
+
+.mascot-leg-l {
+  animation: mascot-leg-l 0.56s ease-in-out infinite;
+  transform-box: fill-box;
+}
+
+.mascot-leg-r {
+  animation: mascot-leg-r 0.56s ease-in-out infinite;
+  transform-box: fill-box;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mascot-bob,
+  .mascot-leg-l,
+  .mascot-leg-r {
+    animation: none !important;
+  }
+}
